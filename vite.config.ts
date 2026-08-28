@@ -1,0 +1,27 @@
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+import { defineConfig } from 'vite';
+
+export default defineConfig(() => {
+  const isHmrDisabled = process.env.DISABLE_HMR === 'true';
+
+  return {
+    plugins: [react(), tailwindcss()],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, '.'),
+      },
+    },
+    server: {
+      // Robust HMR WebSocket configuration with client fallback and clean suppression when disabled
+      hmr: isHmrDisabled
+        ? false
+        : {
+            protocol: 'wss',
+            clientPort: 443,
+          },
+      watch: isHmrDisabled ? null : {},
+    },
+  };
+});

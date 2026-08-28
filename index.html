@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUST & CO. — Woodfired Pizzas & Smash Burgers</title>
+    <meta name="description" content="CRUST & CO. Artisan woodfired pizzas, juicy smash burgers, and craft chilled beverages." />
+    <meta property="og:title" content="CRUST & CO." />
+    <meta property="og:description" content="Woodfired Pizzas, Smash Burgers & Craft Beverages." />
+    <meta name="theme-color" content="#09090b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script>
+      // Global error handler & shield for WebSocket dropouts and unhandled connection rejections
+      (function() {
+        window.addEventListener('unhandledrejection', function(event) {
+          if (
+            event.reason &&
+            (typeof event.reason === 'string'
+              ? event.reason.includes('WebSocket') || event.reason.includes('vite')
+              : (event.reason.message && (event.reason.message.includes('WebSocket') || event.reason.message.includes('vite'))))
+          ) {
+            event.preventDefault();
+          }
+        });
+
+        window.addEventListener('error', function(event) {
+          if (
+            event.message &&
+            (event.message.includes('WebSocket') ||
+             event.message.includes('failed to connect to websocket') ||
+             event.message.includes('[vite]'))
+          ) {
+            event.preventDefault();
+          }
+        });
+
+        // Intercept console.error and console.warn for benign websocket connection dropouts
+        var originalError = console.error;
+        var originalWarn = console.warn;
+
+        console.error = function() {
+          var args = Array.prototype.slice.call(arguments);
+          var str = args.join(' ');
+          if (
+            str.indexOf('failed to connect to websocket') !== -1 ||
+            str.indexOf('WebSocket connection to') !== -1 ||
+            str.indexOf('[vite] connecting...') !== -1
+          ) {
+            return;
+          }
+          originalError.apply(console, args);
+        };
+
+        console.warn = function() {
+          var args = Array.prototype.slice.call(arguments);
+          var str = args.join(' ');
+          if (
+            str.indexOf('failed to connect to websocket') !== -1 ||
+            str.indexOf('WebSocket connection to') !== -1
+          ) {
+            return;
+          }
+          originalWarn.apply(console, args);
+        };
+      })();
+    </script>
+  </head>
+  <body class="bg-[#09090b] text-stone-100 overflow-x-hidden selection:bg-emerald-500 selection:text-black antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

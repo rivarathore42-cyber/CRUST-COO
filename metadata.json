@@ -1,0 +1,6 @@
+{
+  "name": "CRUST & CO.",
+  "description": "Ultra-fast, glitch-free modern restaurant web app for CRUST & CO. featuring 15 hand-curated artisan pizzas, smash burgers, and chilled craft beverages with instant cart and table reservation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
